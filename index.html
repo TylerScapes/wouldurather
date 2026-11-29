@@ -58,10 +58,6 @@ button {
     background: #ddd;
 }
 
-#nextBtn {
-    background: #00ff88;
-}
-
 #score {
     margin-top: 20px;
     font-size: 22px;
@@ -81,8 +77,6 @@ button {
 <button class="choice" id="option2"></button>
 
 <br><br>
-
-<button id="nextBtn">🎲 Random Question</button>
 
 <div id="score">Questions Answered: 0</div>
 
@@ -112,7 +106,7 @@ const questions = [
 ["Pause Time","Rewind Time"],
 ["Batman","Spider-Man"],
 ["Mountain House","Beach House"],
-["Own an Arcade","Own a Bowling Alley"]
+["Own an Arcade","Own a Bowling Alley"],
 ["Be able to talk to animals","Be able to speak every language"],
 ["Always be 10 minutes late","Always be 20 minutes early"],
 ["Have a personal chef","Have a personal chauffeur"],
@@ -216,8 +210,14 @@ let score = 0;
 let currentQuestion;
 
 function loadQuestion() {
-    currentQuestion =
-        questions[Math.floor(Math.random() * questions.length)];
+    let newQuestion;
+
+    do {
+        newQuestion =
+            questions[Math.floor(Math.random() * questions.length)];
+    } while (newQuestion === currentQuestion);
+
+    currentQuestion = newQuestion;
 
     document.getElementById("question").innerText =
         "Would you rather...";
@@ -239,6 +239,11 @@ function choose(option) {
 
     document.getElementById("answer").innerHTML =
         "<h2>You chose: " + option + "</h2>";
+
+    setTimeout(() => {
+        document.getElementById("answer").innerHTML = "";
+        loadQuestion();
+    }, 1000);
 }
 
 document.getElementById("option1").addEventListener(
@@ -251,12 +256,8 @@ document.getElementById("option2").addEventListener(
     () => choose(currentQuestion[1])
 );
 
-document.getElementById("nextBtn").addEventListener(
-    "click",
-    loadQuestion
-);
-
 loadQuestion();
+
 </script>
 
 </body>
