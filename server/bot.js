@@ -89,6 +89,51 @@ if (message.content.startsWith('!hiscore ')) {
 
 }
 
+if (message.content.startsWith('!player ')) {
+
+  const player = message.content
+    .replace('!player ', '')
+    .trim();
+
+  try {
+
+    const response = await fetch(
+      `https://secure.runescape.com/m=hiscore_oldschool/index_lite.ws?player=${encodeURIComponent(player)}`
+    );
+
+    const data = await response.text();
+
+    const lines = data.split('\n');
+
+    const overall = lines[0].split(',');
+
+    const rank = Number(overall[0]).toLocaleString();
+    const level = overall[1];
+    const xp = Number(overall[2]).toLocaleString();
+
+    await message.reply(
+`🏆 **${player}**
+
+📈 Total Level: ${level}
+⭐ Total XP: ${xp}
+🥇 Overall Rank: ${rank}
+
+🔗 https://secure.runescape.com/m=hiscore_oldschool/hiscorepersonal?user1=${encodeURIComponent(player)}`
+    );
+
+  } catch (error) {
+
+    console.error(error);
+
+    await message.reply(
+      '❌ Unable to load player profile.'
+    );
+
+  }
+
+}
+
+
 if (message.content.startsWith('!debugkc ')) {
 
   const player = message.content
