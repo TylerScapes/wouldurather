@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Would You Rather A Discord Activity</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+
+    background-image: url("./background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: white;
+    text-align: center;
+    padding-top: 50px;
+.container {
+background: rgba(0,0,0,0.55);
+width: 80%;
+max-width: 700px;
+margin: auto;
+padding: 30px;
+border-radius: 20px;
+}
+h1 {
+margin-bottom: 20px;
+}
+
+#question {
+font-size: 28px;
+margin-bottom: 30px;
+}
+
+button {
+padding: 15px 25px;
+font-size: 18px;
+margin: 10px;
+border: none;
+border-radius: 10px;
+cursor: pointer;
+}
+
+.choice {
+background: white;
+color: black;
+}
+
+.choice:hover {
+background: #ddd;
+}
+
+#nextBtn {
+background: #00ff88;
+}
+
+#score {
+margin-top: 20px;
+font-size: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<img src="logo.png" class="logo">
+
+<style>
+body {
+    ...
+}
+
+.container {
+    ...
+}
+
+.logo {
+    width: 250px;
+    height: auto;
+    display: block;
+    margin: 0 auto 15px auto;
+}
+</style>
+
+<div id="question"></div>
+
+<button class="choice" id="option1"></button>
+<button class="choice" id="option2"></button>
+
+<br><br>
+
+<button id="nextBtn">🎲 Random Question</button>
+
+<div id="score">Questions Answered: 0</div>
+
+<div id="answer"></div>
+
+</div>
+
+<script>
+
+const questions = [
+
+["Live in Hogwarts","Live in Star Wars"],
+["Fly","Teleport"],
+["Unlimited Pizza","Unlimited Tacos"],
+["Dragon","Dinosaur"],
+["Live in Space","Live Underwater"],
+["Super Strength","Super Speed"],
+["Read Minds","Be Invisible"],
+["Never Sleep","Never Eat"],
+["Million Dollars","Never Work Again"],
+["Live in the Past","Live in the Future"],
+["Own a Yacht","Own a Jet"],
+["Fight 100 Duck-Sized Horses","Fight 1 Horse-Sized Duck"],
+["Be Rich","Be Famous"],
+["Control Fire","Control Water"],
+["Cats","Dogs"],
+["Summer Forever","Winter Forever"],
+["Robot Assistant","Flying Car"],
+["Pause Time","Rewind Time"],
+["Batman","Spider-Man"],
+["Mountain House","Beach House"],
+["Own an Arcade","Own a Bowling Alley"]
+
+];
+
+let score = 0;
+let currentQuestion;
+
+function loadQuestion() {
+
+currentQuestion =
+questions[Math.floor(Math.random() * questions.length)];
+
+document.getElementById("question").innerText =
+"Would you rather...";
+
+document.getElementById("option1").innerText =
+currentQuestion[0];
+
+document.getElementById("option2").innerText =
+currentQuestion[1];
+
+document.getElementById("answer").innerText = "";
+}
+
+function choose(option) {
+
+score++;
+
+document.getElementById("score").innerText =
+"Questions Answered: " + score;
+
+document.getElementById("answer").innerHTML =
+"<h2>You chose: " + option + "</h2>";
+}
+
+document.getElementById("option1")
+.addEventListener("click",
+() => choose(currentQuestion[0]));
+
+document.getElementById("option2")
+.addEventListener("click",
+() => choose(currentQuestion[1]));
+
+document.getElementById("nextBtn")
+.addEventListener("click",
+loadQuestion);
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
+
