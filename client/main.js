@@ -1,5 +1,21 @@
-import './style.css'
-import logo from './logo.png'
+import { DiscordSDK } from "@discord/embedded-app-sdk";
+import './style.css';
+import logo from './logo.png';
+
+let discordSdk = null;
+
+if (window.location.search.includes("frame_id")) {
+  discordSdk = new DiscordSDK("1576455095065907260");
+
+  (async () => {
+    try {
+      await discordSdk.ready();
+      console.log("Discord SDK connected");
+    } catch (err) {
+      console.error(err);
+    }
+  })();
+}
 
 const questions = [
   ["Live in Hogwarts", "Live in Star Wars"],
@@ -68,9 +84,7 @@ document.querySelector('#app').innerHTML = `
 
     <br><br>
 
-    <button id="nextBtn">🎲 Random Question</button>
-
-    <div id="score">Questions Answered: 0</div>
+        <div id="score">Questions Answered: 0</div>
 
     <div id="answer"></div>
 
@@ -101,18 +115,21 @@ function choose(option) {
 
   document.getElementById('answer').innerHTML =
     `<h2>You chose: ${option}</h2>`
+
+  setTimeout(() => {
+    document.getElementById('answer').innerHTML = ''
+    loadQuestion()
+  }, 1000)
 }
 
 document
   .getElementById('option1')
-  .addEventListener('click', () => choose(currentQuestion[0]))
+  .addEventListener('click', () =>
+    choose(currentQuestion[0]))
 
 document
   .getElementById('option2')
   .addEventListener('click', () => choose(currentQuestion[1]))
 
-document
-  .getElementById('nextBtn')
-  .addEventListener('click', loadQuestion)
 
 loadQuestion()
